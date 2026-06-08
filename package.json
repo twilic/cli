@@ -50,7 +50,7 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "@twilic/core": "file:../twilic-js",
+    "@twilic/core": "^3.0.0",
     "@types/node": "^24.1.0",
     "husky": "^9.1.7",
     "oxfmt": "^0.50.0",
