@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-06-08
+
+### Changed
+
+- Migrated CLI argument parsing from manual `process.argv` handling to [commander](https://github.com/tj/commander.js). Help output, `--help` / `-h`, and usage errors are now handled by Commander.
+
+### Fixed
+
+- `devDependencies` entry for `@twilic/core` changed from a local `file:../twilic-js` path to the npm registry (`^3.0.0`), fixing `pnpm install` failures in CI.
+
 ## [0.1.0] - 2026-06-08
 
 Initial public release of `@twilic/cli`.
