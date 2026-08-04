@@ -34,8 +34,8 @@ importers:
         specifier: ^19.8.1
         version: 19.8.1
       '@twilic/ai':
-        specifier: file:../ai/packages/core
-        version: file:../ai/packages/core(@twilic/core@3.0.0)
+        specifier: ^1.0.0
+        version: 1.0.0(@twilic/core@3.0.0)
       '@twilic/core':
         specifier: ^3.0.0
         version: 3.0.0
@@ -400,8 +400,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@twilic/ai@file:../ai/packages/core':
-    resolution: {directory: ../ai/packages/core, type: directory}
+  '@twilic/ai@1.0.0':
+    resolution: {integrity: sha512-uWsPU495QJdPB+7s1VwGyZ+gJ58JItqJclioMhmyKcywB46vkrxD5XMAy37ynclxg/24aflUSpu3STHByed6aQ==}
     engines: {node: '>=24'}
     peerDependencies:
       '@twilic/core': ^3.0.0
@@ -1041,7 +1041,7 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.68.0':
     optional: true
 
-  '@twilic/ai@file:../ai/packages/core(@twilic/core@3.0.0)':
+  '@twilic/ai@1.0.0(@twilic/core@3.0.0)':
     dependencies:
       '@twilic/core': 3.0.0
 

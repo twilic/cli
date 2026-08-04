@@ -6,8 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-08-04
+
 ### Added
 
+- `twilic ai` subcommands for Twilic AI sessions: `inspect`, `record`, `convert`, `replay`, `diff`, and `benchmark` (optional peer dependency `@twilic/ai`).
 - Integration tests for AI session CLI commands (`inspect`, `record`, `convert`, `replay`, `diff`).
 
 ## [0.1.1] - 2026-06-08
