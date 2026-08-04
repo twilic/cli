@@ -4,6 +4,7 @@ import { init } from "@twilic/core";
 import { makeEncodeCommand } from "./commands/encode.js";
 import { makeDecodeCommand } from "./commands/decode.js";
 import { makeBenchCommand } from "./commands/bench.js";
+import { makeAiCommand } from "./commands/ai/index.js";
 
 const program = new Command();
 let runtime = "";
@@ -23,5 +24,6 @@ program.hook("preAction", async () => {
 program.addCommand(makeEncodeCommand());
 program.addCommand(makeDecodeCommand());
 program.addCommand(makeBenchCommand(() => runtime));
+program.addCommand(makeAiCommand());
 
 await program.parseAsync();

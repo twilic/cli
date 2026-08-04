@@ -51,6 +51,7 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@twilic/ai": "file:../ai/packages/core",
     "@twilic/core": "^3.0.0",
     "@types/node": "^24.1.0",
     "husky": "^9.1.7",
@@ -59,7 +60,13 @@
     "typescript": "^5.8.2"
   },
   "peerDependencies": {
+    "@twilic/ai": "^0.1.0",
     "@twilic/core": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@twilic/ai": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=24"

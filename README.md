@@ -88,6 +88,48 @@ Options:
 | `--warmup-ms <ms>`       | Warmup time in ms (default: 250)              |
 | `--markdown-out <file>`  | Append results as Markdown to file            |
 
+### `ai`
+
+Inspect, replay, convert, and record [Twilic AI](https://github.com/twilic/ai) sessions. Requires `@twilic/ai` (optional peer dependency).
+
+```bash
+# Inspect a JSONL fixture
+twilic ai inspect ../ai/fixtures/chat-deltas.jsonl
+
+# Create a .twai file from JSONL, then inspect it
+twilic ai record --input ../ai/fixtures/chat-deltas.jsonl -o chat-deltas.twai
+twilic ai inspect chat-deltas.twai
+
+# Replay events (realtime timing with --speed)
+twilic ai replay chat-deltas.twai --speed 10
+
+# Convert to JSON or JSONL
+twilic ai convert chat-deltas.twai --to jsonl -o chat-deltas.out.jsonl
+
+# Diff two sessions
+twilic ai diff before.twai after.twai
+
+# Compare encoding sizes for fixtures
+twilic ai benchmark ../ai/fixtures
+```
+
+Subcommands:
+
+| Command | Description |
+| --- | --- |
+| `inspect <file>` | Print session summary (`--json` for JSON output) |
+| `replay <file>` | Print events in order (`--json`, `--speed <n>`) |
+| `diff <before> <after>` | Compare two sessions (`--json`) |
+| `convert <file> --to json\|jsonl` | Convert session format (`-o` output file) |
+| `record` | Write `.twai` from JSONL stdin or `--input` (`-o` output, default `run.twai`) |
+| `benchmark [fixtures-dir]` | Compare JSON vs `.twai` sizes for `.jsonl` fixtures |
+
+Install the AI package alongside the CLI:
+
+```bash
+pnpm add -g @twilic/cli @twilic/core @twilic/ai
+```
+
 ## Changelog
 
 See [docs/CHANGELOG.md](docs/CHANGELOG.md).
