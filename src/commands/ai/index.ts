@@ -106,8 +106,7 @@ export function makeAiCommand(): Command {
     await mod.ensureTwilicInit();
   });
 
-  ai
-    .command("inspect")
+  ai.command("inspect")
     .description("Print a summary of an AI session file.")
     .argument("<file>", "session file (.twai, .jsonl, or .json)")
     .option("--json", "output summary as JSON")
@@ -124,8 +123,7 @@ export function makeAiCommand(): Command {
       printInspectTable(summary);
     });
 
-  ai
-    .command("replay")
+  ai.command("replay")
     .description("Print session events in order.")
     .argument("<file>", "session file (.twai, .jsonl, or .json)")
     .option("--json", "output each event as JSON")
@@ -135,10 +133,7 @@ export function makeAiCommand(): Command {
       parseFloat,
     )
     .action(
-      async (
-        file: string,
-        options: { json?: boolean; speed?: number },
-      ) => {
+      async (file: string, options: { json?: boolean; speed?: number }) => {
         const mod = await loadTwilicAi();
         const session = await loadSessionFile(file, mod);
         const player = mod.createAIPlayer(session);
@@ -171,18 +166,13 @@ export function makeAiCommand(): Command {
       },
     );
 
-  ai
-    .command("diff")
+  ai.command("diff")
     .description("Compare two AI session files.")
     .argument("<before>", "baseline session file")
     .argument("<after>", "comparison session file")
     .option("--json", "output diff as JSON")
     .action(
-      async (
-        before: string,
-        after: string,
-        options: { json?: boolean },
-      ) => {
+      async (before: string, after: string, options: { json?: boolean }) => {
         const mod = await loadTwilicAi();
         const left = await loadSessionFile(before, mod);
         const right = await loadSessionFile(after, mod);
@@ -191,33 +181,29 @@ export function makeAiCommand(): Command {
       },
     );
 
-  ai
-    .command("convert")
+  ai.command("convert")
     .description("Convert a session file to JSON or JSONL.")
     .argument("<file>", "session file (.twai, .jsonl, or .json)")
     .requiredOption("--to <format>", "output format: json or jsonl")
     .option("-o, --output <file>", "output file (default: stdout)")
-    .action(
-      async (
-        file: string,
-        options: { to: string; output?: string },
-      ) => {
-        const format = options.to.toLowerCase();
-        if (format !== "json" && format !== "jsonl") {
-          throw new Error(`Unsupported output format: ${options.to}`);
-        }
+    .action(async (file: string, options: { to: string; output?: string }) => {
+      const format = options.to.toLowerCase();
+      if (format !== "json" && format !== "jsonl") {
+        throw new Error(`Unsupported output format: ${options.to}`);
+      }
 
-        const mod = await loadTwilicAi();
-        const session = await loadSessionFile(file, mod);
-        const text = mod.convertSession(session, {
-          to: format as "json" | "jsonl",
-        });
-        await writeOutput(text + (format === "jsonl" ? "\n" : ""), options.output);
-      },
-    );
+      const mod = await loadTwilicAi();
+      const session = await loadSessionFile(file, mod);
+      const text = mod.convertSession(session, {
+        to: format as "json" | "jsonl",
+      });
+      await writeOutput(
+        text + (format === "jsonl" ? "\n" : ""),
+        options.output,
+      );
+    });
 
-  ai
-    .command("record")
+  ai.command("record")
     .description("Write a .twai session from JSONL events.")
     .option("-i, --input <file>", "input JSONL file (default: stdin)")
     .option("-o, --output <file>", "output .twai file", "run.twai")
@@ -245,14 +231,9 @@ export function makeAiCommand(): Command {
       },
     );
 
-  ai
-    .command("benchmark")
+  ai.command("benchmark")
     .description("Compare encoding sizes for JSONL fixtures in a directory.")
-    .argument(
-      "[fixtures-dir]",
-      "directory containing .jsonl fixtures",
-      ".",
-    )
+    .argument("[fixtures-dir]", "directory containing .jsonl fixtures", ".")
     .action(async (fixturesDir: string) => {
       const mod = await loadTwilicAi();
       const entries = await fs.readdir(fixturesDir, { withFileTypes: true });
