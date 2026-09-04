@@ -1,5 +1,6 @@
-import { Command } from "commander";
 import { encode } from "@twilic/core";
+import { Command } from "commander";
+
 import { readInput, writeOutput } from "../io.js";
 
 export function makeEncodeCommand(): Command {
@@ -16,11 +17,11 @@ export function makeEncodeCommand(): Command {
         if (options.hex) {
           await writeOutput(
             Buffer.from(encoded).toString("hex") + "\n",
-            options.output,
+            options.output
           );
         } else {
           await writeOutput(encoded, options.output);
         }
-      },
+      }
     );
 }

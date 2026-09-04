@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-import { Command } from "commander";
 import { init } from "@twilic/core";
-import { makeEncodeCommand } from "./commands/encode.js";
-import { makeDecodeCommand } from "./commands/decode.js";
-import { makeBenchCommand } from "./commands/bench.js";
+import { Command } from "commander";
+
 import { makeAiCommand } from "./commands/ai/index.js";
+import { makeBenchCommand } from "./commands/bench.js";
+import { makeDecodeCommand } from "./commands/decode.js";
+import { makeEncodeCommand } from "./commands/encode.js";
 
 const program = new Command();
 let runtime = "";
@@ -12,7 +13,7 @@ let runtime = "";
 program
   .name("twilic")
   .description(
-    "CLI tool for encoding, decoding, and benchmarking Twilic binary data.",
+    "CLI tool for encoding, decoding, and benchmarking Twilic binary data."
   )
   .option("--backend <backend>", "backend to use (napi or wasm)", "napi");
 

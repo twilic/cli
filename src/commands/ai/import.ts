@@ -10,7 +10,7 @@ export async function loadTwilicAi(): Promise<TwilicAiModule> {
       message.includes("Cannot find module")
     ) {
       throw new Error(
-        "@twilic/ai is not installed. Install it with: pnpm add @twilic/ai",
+        "@twilic/ai is not installed. Install it with: pnpm add @twilic/ai"
       );
     }
     throw error;

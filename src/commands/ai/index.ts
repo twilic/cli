@@ -1,8 +1,10 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { randomUUID } from "node:crypto";
-import { Command } from "commander";
+
 import Table from "cli-table3";
+import { Command } from "commander";
+
 import { readInput, writeOutput } from "../../io.js";
 import { loadTwilicAi } from "./import.js";
 import { loadSessionFile } from "./load.js";
@@ -51,7 +53,7 @@ function printInspectTable(summary: {
     style: { head: [], border: [] },
   });
   for (const [type, count] of Object.entries(summary.countsByType).sort(
-    ([a], [b]) => a.localeCompare(b),
+    ([a], [b]) => a.localeCompare(b)
   )) {
     counts.push([type, String(count)]);
   }
@@ -68,7 +70,7 @@ function printDiffSummary(
       after: Record<string, number>;
     };
   },
-  json: boolean,
+  json: boolean
 ): void {
   if (json) {
     console.log(JSON.stringify(diff, jsonReplacer, 2));
@@ -98,7 +100,7 @@ function printDiffSummary(
 
 export function makeAiCommand(): Command {
   const ai = new Command("ai").description(
-    "Inspect, replay, convert, and record Twilic AI sessions.",
+    "Inspect, replay, convert, and record Twilic AI sessions."
   );
 
   ai.hook("preAction", async () => {
@@ -130,7 +132,7 @@ export function makeAiCommand(): Command {
     .option(
       "--speed <multiplier>",
       "replay with timing delays (1 = realtime)",
-      parseFloat,
+      parseFloat
     )
     .action(
       async (file: string, options: { json?: boolean; speed?: number }) => {
@@ -147,7 +149,7 @@ export function makeAiCommand(): Command {
                 return;
               }
               console.log(
-                `[${event.sequence}] ${event.type}: ${mod.summarizeEvent(event)}`,
+                `[${event.sequence}] ${event.type}: ${mod.summarizeEvent(event)}`
               );
             },
           });
@@ -160,10 +162,10 @@ export function makeAiCommand(): Command {
             continue;
           }
           console.log(
-            `[${event.sequence}] ${event.type}: ${mod.summarizeEvent(event)}`,
+            `[${event.sequence}] ${event.type}: ${mod.summarizeEvent(event)}`
           );
         }
-      },
+      }
     );
 
   ai.command("diff")
@@ -178,7 +180,7 @@ export function makeAiCommand(): Command {
         const right = await loadSessionFile(after, mod);
         const diff = mod.diffSessions(left, right);
         printDiffSummary(diff, Boolean(options.json));
-      },
+      }
     );
 
   ai.command("convert")
@@ -199,7 +201,7 @@ export function makeAiCommand(): Command {
       });
       await writeOutput(
         text + (format === "jsonl" ? "\n" : ""),
-        options.output,
+        options.output
       );
     });
 
@@ -226,9 +228,9 @@ export function makeAiCommand(): Command {
         const session = mod.sessionFromEvents(events, { sessionId });
         await mod.writeSession(options.output ?? "run.twai", session);
         console.error(
-          `Wrote ${session.events.length} events to ${options.output ?? "run.twai"}`,
+          `Wrote ${session.events.length} events to ${options.output ?? "run.twai"}`
         );
-      },
+      }
     );
 
   ai.command("benchmark")
@@ -254,7 +256,7 @@ export function makeAiCommand(): Command {
       for (const file of files) {
         const session = await loadSessionFile(file, mod);
         const jsonBytes = new TextEncoder().encode(
-          JSON.stringify({ meta: session.meta, events: session.events }),
+          JSON.stringify({ meta: session.meta, events: session.events })
         ).byteLength;
         const twaiBytes = mod.encodeTwai(session).byteLength;
         const savings =
@@ -273,7 +275,7 @@ export function makeAiCommand(): Command {
 
       console.log(table.toString());
       console.error(
-        "\nFor full throughput benchmarks, run `pnpm bench` in the @twilic/ai repository.",
+        "\nFor full throughput benchmarks, run `pnpm bench` in the @twilic/ai repository."
       );
     });
 

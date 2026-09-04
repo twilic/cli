@@ -1,5 +1,6 @@
-import { Command } from "commander";
 import { decode } from "@twilic/core";
+import { Command } from "commander";
+
 import { readInput, writeOutput } from "../io.js";
 
 export function makeDecodeCommand(): Command {
@@ -20,7 +21,7 @@ export function makeDecodeCommand(): Command {
           ? JSON.stringify(decoded, jsonReplacer, 2)
           : JSON.stringify(decoded, jsonReplacer);
         await writeOutput(json + "\n", options.output);
-      },
+      }
     );
 }
 

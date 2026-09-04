@@ -1,17 +1,18 @@
 import fs from "node:fs";
-import { Command } from "commander";
-import { Bench } from "tinybench";
-import Table from "cli-table3";
+
 import {
   decode as decodeMsgpack,
   encode as encodeMsgpack,
 } from "@msgpack/msgpack";
-import { decode as decodeCbor, encode as encodeCbor } from "cbor-x";
+import { decode, encode, type TwilicValue } from "@twilic/core";
 import {
   deserialize as deserializeBson,
   serialize as serializeBson,
 } from "bson";
-import { decode, encode, type TwilicValue } from "@twilic/core";
+import { decode as decodeCbor, encode as encodeCbor } from "cbor-x";
+import Table from "cli-table3";
+import { Command } from "commander";
+import { Bench } from "tinybench";
 
 interface BenchOptions {
   timeMs: string;
@@ -22,7 +23,7 @@ interface BenchOptions {
 export function makeBenchCommand(getRuntime: () => string): Command {
   return new Command("bench")
     .description(
-      "Benchmark Twilic encoding/decoding against msgpack, cbor, bson, and JSON.",
+      "Benchmark Twilic encoding/decoding against msgpack, cbor, bson, and JSON."
     )
     .option("--time-ms <ms>", "time per benchmark task in ms", "1000")
     .option("--warmup-ms <ms>", "warmup time in ms", "250")
@@ -124,10 +125,10 @@ export function makeBenchCommand(getRuntime: () => string): Command {
 
       const fastestHz = bench.tasks.reduce(
         (max, t) => Math.max(max, t.result?.hz ?? 0),
-        0,
+        0
       );
       const sortedTasks = [...bench.tasks].sort(
-        (a, b) => (b.result?.hz ?? 0) - (a.result?.hz ?? 0),
+        (a, b) => (b.result?.hz ?? 0) - (a.result?.hz ?? 0)
       );
 
       const resultTable = new Table({
@@ -244,7 +245,7 @@ function buildMarkdownReport(params: {
     const reduction = (smaller: number, larger: number) =>
       larger > 0 ? `${((1 - smaller / larger) * 100).toFixed(2)}%` : "n/a";
     lines.push(
-      `| ${escapeMarkdownCell(row.name)} | ${row.twilic} | ${row.msgpack} | ${row.cbor} | ${row.bson} | ${row.json} | ${reduction(row.twilic, row.msgpack)} | ${reduction(row.twilic, row.cbor)} | ${reduction(row.twilic, row.bson)} | ${reduction(row.twilic, row.json)} |`,
+      `| ${escapeMarkdownCell(row.name)} | ${row.twilic} | ${row.msgpack} | ${row.cbor} | ${row.bson} | ${row.json} | ${reduction(row.twilic, row.msgpack)} | ${reduction(row.twilic, row.cbor)} | ${reduction(row.twilic, row.bson)} | ${reduction(row.twilic, row.json)} |`
     );
   }
 
@@ -253,14 +254,14 @@ function buildMarkdownReport(params: {
     "### Throughput (sorted by ops/s)",
     "",
     "| task | ops/s | ns/op | relative | rme |",
-    "| --- | ---: | ---: | ---: | ---: |",
+    "| --- | ---: | ---: | ---: | ---: |"
   );
 
   for (const task of sortedTasks) {
     const hz = task.result?.hz ?? 0;
     const rme = task.result?.rme;
     lines.push(
-      `| ${escapeMarkdownCell(task.name)} | ${formatOps(hz)} | ${formatNsPerOp(hz)} | ${formatRelative(hz, fastestHz)} | ${typeof rme === "number" ? formatPercent(rme) : "n/a"} |`,
+      `| ${escapeMarkdownCell(task.name)} | ${formatOps(hz)} | ${formatNsPerOp(hz)} | ${formatRelative(hz, fastestHz)} | ${typeof rme === "number" ? formatPercent(rme) : "n/a"} |`
     );
   }
 

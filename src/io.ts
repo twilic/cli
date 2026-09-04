@@ -20,7 +20,7 @@ function readStdin(): Promise<Buffer> {
 
 export async function writeOutput(
   data: Buffer | Uint8Array | string,
-  filePath?: string,
+  filePath?: string
 ): Promise<void> {
   const buf =
     typeof data === "string"

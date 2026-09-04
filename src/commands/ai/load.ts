@@ -1,12 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+
 import type { TwilicAiModule } from "./import.js";
 
 type AISession = Awaited<ReturnType<TwilicAiModule["readSession"]>>;
 
 export async function loadSessionFile(
   filePath: string,
-  ai: TwilicAiModule,
+  ai: TwilicAiModule
 ): Promise<AISession> {
   const ext = path.extname(filePath).toLowerCase();
 
@@ -31,6 +32,6 @@ export async function loadSessionFile(
   }
 
   throw new Error(
-    `Unsupported session file extension: ${ext} (expected .twai, .jsonl, or .json)`,
+    `Unsupported session file extension: ${ext} (expected .twai, .jsonl, or .json)`
   );
 }
