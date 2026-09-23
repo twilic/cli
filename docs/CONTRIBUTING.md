@@ -17,16 +17,16 @@ Keep changes aligned with the normative spec in [twilic/twilic](https://github.c
 Requirements:
 
 - Node.js 24+
-- pnpm 10+
+- Bun 1.4.2
 
 javascript, typescript, json, and markdown formatting uses oxfmt with the shared ultracite preset.
 
 ```bash
-pnpm install
-pnpm build
-pnpm fmt:check
-pnpm lint
-pnpm typecheck
+bun install
+bun run build
+bun run fmt:check
+bun run lint
+bun run typecheck
 ```
 
 Smoke-test the built binary directly:
@@ -58,7 +58,7 @@ Examples:
 - `feat: add batch encode command`
 - `fix: handle empty stdin gracefully`
 
-After `pnpm install`, Husky runs Commitlint on each local commit. Pull requests are also checked in CI so every commit in the branch follows the same rules.
+After `bun install`, Husky runs Commitlint on each local commit. Pull requests are also checked in CI so every commit in the branch follows the same rules.
 
 ## Pull Requests
 
@@ -66,7 +66,7 @@ Use the pull request template and fill in every required section. PR bodies are 
 
 ## Contribution Checklist
 
-- `pnpm build`, `pnpm fmt:check`, and `pnpm lint` pass locally
+- `bun run build`, `bun run fmt:check`, and `bun run lint` pass locally
 - Manual smoke tests pass for affected commands
 - Documentation updated when the public CLI interface changes
 - Commit messages follow Conventional Commits

@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
-- `devDependencies` entry for `@twilic/core` changed from a local `file:../twilic-js` path to the npm registry (`^3.0.0`), fixing `pnpm install` failures in CI.
+- `devDependencies` entry for `@twilic/core` changed from a local `file:../twilic-js` path to the npm registry (`^3.0.0`), fixing dependency install failures in CI.
 
 ## [0.1.0] - 2026-06-08
 

@@ -5,7 +5,7 @@ CLI tool for encoding, decoding, and benchmarking [Twilic](https://github.com/tw
 ## Install
 
 ```bash
-pnpm add -g @twilic/cli @twilic/core
+bun add -g @twilic/cli @twilic/core
 ```
 
 Or run without installing:
@@ -127,7 +127,7 @@ Subcommands:
 Install the AI package alongside the CLI:
 
 ```bash
-pnpm add -g @twilic/cli @twilic/core @twilic/ai
+bun add -g @twilic/cli @twilic/core @twilic/ai
 ```
 
 ## Changelog
@@ -141,8 +141,8 @@ The package ships build artifacts from `dist/`.
 Local dry run:
 
 ```bash
-pnpm build
-pnpm pack
+bun run build
+bun pm pack
 ```
 
 GitHub Actions publish uses [npm trusted publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/)—no long-lived `NPM_TOKEN` secret.

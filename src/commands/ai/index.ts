@@ -275,7 +275,7 @@ export function makeAiCommand(): Command {
 
       console.log(table.toString());
       console.error(
-        "\nFor full throughput benchmarks, run `pnpm bench` in the @twilic/ai repository."
+        "\nFor full throughput benchmarks, run `bun run bench` in the @twilic/ai repository."
       );
     });
 
